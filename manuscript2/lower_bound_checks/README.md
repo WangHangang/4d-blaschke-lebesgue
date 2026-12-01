@@ -1,5 +1,27 @@
 # Lower-bound scalar checks
 
+## v2 manuscript (30 November 2026)
+
+The v2 source ZIP includes `anc/verify_analytic_lower_bounds.py`. The copy in
+this directory is byte-identical. Run it from the repository root with Python
+3.12 using only the standard library:
+
+    python manuscript2/lower_bound_checks/verify_analytic_lower_bounds.py
+
+The script checks the three decimal enclosures from Section 5 using rational
+arithmetic. It prints these intervals:
+
+| Bound | Lower endpoint | Upper endpoint |
+| --- | ---: | ---: |
+| Basic spectral | 0.19337103300563562 | 0.19337103300563563 |
+| Refined spectral | 0.19342924501517866 | 0.19342924501517867 |
+| Projection | 0.19409618680258640 | 0.19409618680258641 |
+
+The analytic derivations are in the manuscript. The projection bound uses
+Jiang's three-dimensional lower bound.
+
+## v1 and the October 2026 scalar checks
+
 This folder accompanies the second manuscript's 16 October 2026 follow-up revision.
 Use Python 3.12 (the tested version) and install the listed dependency:
 
