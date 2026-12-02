@@ -2,8 +2,8 @@
 
 ## Manuscript 1
 
-Hangang Wang. *Volume Computation and Comparison for Four-Dimensional Bodies
-of Constant Width*. Revised discussion draft, 21 October 2026.
+Hangang Wang. [*Volume Computation and Comparison for Four-Dimensional Bodies
+of Constant Width*, v2](https://hexagonmath.org/2610.00561v2).
 
 The compact raised-body and Body5 production replays passed on 16 October
 2026. Their recorded logs and exact inputs are retained under `manuscript1/`.
@@ -30,11 +30,21 @@ uses different, included inputs; do not interchange these datasets.
 
 ## Manuscript 2
 
-Hangang Wang. *Symmetric Volume Descent from U4 and a Four-Dimensional Lower
-Bound*. Revised discussion draft, 21 October 2026.
+Hangang Wang. [*Symmetric Volume Descent from U4 and a Four-Dimensional Lower
+Bound*, v2](https://hexagonmath.org/2610.00650v2).
 
-This paper contains an analytic symmetric descent. Its small scalar supplement
-checks rational constants and interval enclosures for the lower bounds only:
+For v2, check the Section 5 decimal enclosures with Python's standard library:
+
+```text
+python manuscript2/lower_bound_checks/verify_analytic_lower_bounds.py
+```
+
+The projection lower endpoint displayed in v2 is 0.19409618. The
+[scalar-check README](../manuscript2/lower_bound_checks/README.md) lists all
+three enclosures. The analytic descent and lower-bound arguments are in the
+preprint.
+
+For the earlier v1 calculations, use the October scalar supplement:
 
 ```text
 python -m pip install -r manuscript2/lower_bound_checks/requirements.txt
@@ -49,12 +59,9 @@ certifies an optimized candidate, or identifies the unknown minimum volume.
 ## Attribution and human checking
 
 Most work was completed during the author's Mitacs internship, under Andriy
-Prymak's supervision. GPT-5.6 Sol, GPT-6 Sol and Astra assisted selected steps,
-checks and coding; Claude gave limited editorial help. The author has checked
-the main methods, but not every proof detail or program. Neither the release
-nor the automated checks assert independent peer review or supervisor approval.
+Prymak's supervision. OpenAI's ChatGPT and Codex assisted selected steps,
+checks, and coding. Claude gave limited editorial help. See each manuscript
+and research note for its attribution and verification statement.
 
 Original source and data notices are retained. See the licensing notice within
-each added supplement; the archived collection is not being relicensed as a
-uniformly authored body of software. No private correspondence or manuscript
-PDFs are included in this update.
+each manuscript supplement for the material-specific terms.
