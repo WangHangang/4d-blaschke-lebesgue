@@ -1,0 +1,409 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sphere}{\mathbb S^{n-1}}
+\newcommand{\dual}[1]{\mathcal B(#1)}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\tr}{tr}
+
+\title[Curvature saturation by ball-dual truncation]{Curvature saturation for volume minimizers of constant width}
+\author{Hangang Wang}
+\date{December 3, 2026. Research note.}
+\thanks{OpenAI's Codex assisted in developing, checking, and writing the proof.}
+
+\begin{document}
+\begin{abstract}
+We use ball duality to turn a small truncation into an admissible
+constant-width perturbation. A local second-variation estimate at a
+Lebesgue point then excludes simultaneous strict curvature bounds at
+almost every pair of opposite normals of a volume minimizer. The
+argument also applies with finite group symmetry, prescribed finite
+containment constraints, and a prescribed enclosing ball of radius
+greater than one half. In the latter case the circumcontact set has
+zero spherical measure.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let \(n\ge 2\), and let \(B\) denote the closed unit ball in \(\R^n\).
+We normalize the width to one. For the support function \(h\) on
+\(\sphere\), write
+\[
+ Q_h=\nabla_{\sphere}^2 h+hI,\qquad
+ X(u)=h(u)u+\nabla_{\sphere}h(u).
+\]
+Here \(X(u)\) is the point supported by the normal \(u\), and \(I\) is
+the identity on the tangent space. The support function is \(C^{1,1}\),
+and almost everywhere \(0\preceq Q_h\preceq I\) and
+\(Q_h(-u)=I-Q_h(u)\), identifying the tangent spaces in ambient
+coordinates. Also \(X(-u)=X(u)-u\). These facts follow from the
+constant-width identity \(h(u)+h(-u)=1\) and the convexity of the
+homogeneous support functions of \(K\) and \(-K\) \cite{schneider}.
+At a differentiability point of the spherical gradient,
+\(DX(u)=Q_h(u)\) as a tangent map.
+
+\begin{theorem}\label{thm:saturation}
+Let \(G\) be a finite subgroup of \(O(n)\) with \(-I\notin G\). Suppose that \(K\)
+is a Hausdorff-local volume minimizer among the width-one
+\(G\)-invariant bodies containing a prescribed finite set. The
+admissible bodies may also be required to have a prescribed minimum
+enclosing ball \(RB\) with \(1/2<R<1\). Then
+\begin{equation}\label{eq:saturation}
+ \det Q_h(u)\,\det\!\bigl(I-Q_h(u)\bigr)=0
+ \qquad\text{for almost every }u\in\sphere.
+\end{equation}
+\end{theorem}
+
+Thus one of the curvature radii reaches 0 or 1 at almost every
+normal. For the unrestricted problem, this is the conclusion of
+Duan and Zhang's saturation lemma \cite[Lemma~4.1]{dz}. The proof
+below uses Lebesgue points and an exactly feasible perturbation.
+The standard actions of \(A_4,A_5,S_5\) on the four-dimensional
+space of zero-sum five-tuples satisfy the hypothesis on \(G\).
+
+\begin{corollary}\label{cor:contact}
+Under the fixed-radius hypothesis of Theorem~\ref{thm:saturation},
+\(\mathcal H^{n-1}(K\cap R\sphere)=0\). At a contact normal where
+\(h\) is \(C^2\) in a neighborhood, \(Q_h\) is singular at the
+contact normal and positive definite at its antipode.
+\end{corollary}
+
+\section{A constant-width perturbation from a truncation}
+
+For a nonempty compact set \(P\), let
+\(\dual{P}=\bigcap_{p\in P}(p+B)\).
+This operation reverses inclusions. The symmetry of \(|p-a|\) in
+the variables \(p,a\) gives \(P\subset\dual{\dual{P}}\), and
+\(\dual{K}=K\) for a width-one body \(K\). For the last identity,
+diameter one gives one inclusion, and for \(z\notin K\) a separating
+normal \(v\) gives \((z-X(-v))\cdot v>1\).
+
+Suppose \(P\subset K\), and put \(A=\dual{P}\) and \(J=\dual{A}\).
+Inclusion reversal gives \(K=\dual{K}\subset A\) and
+\(J\subset\dual{K}=K\). Hence \(P\subset J\subset K\subset A\),
+and both \(J\) and \(A\) are nonempty and compact. The support
+functions satisfy
+\begin{equation}\label{eq:complement}
+ h_A(v)+h_J(-v)=1.
+\end{equation}
+This is the unit-ball summand identity for ball bodies
+\cite{ballbodies}. Here is a direct argument. If \(x\) supports
+\(A\) at \(v\), and \(a\in A\), then the ball of radius
+\[
+ 1-\sqrt{1-t(1-t)|a-x|^2}
+\]
+about \((1-t)x+ta\) is contained in every defining unit ball of \(A\),
+by the identity for the squared norm of a convex combination.
+Testing its support at \(v\), dividing by \(t\), and letting
+\(t\downarrow 0\) gives
+\((a-x)\cdot v\le -|a-x|^2/2\). This implies \(x-v\in J\).
+The inequality \(h_A(v)+h_J(-v)\le1\) follows by projecting the
+unit-distance constraints between \(A\) and \(J\), and the pair
+\(x,x-v\) gives equality.
+
+Consequently \(C=(A+J)/2\) has width one, contains \(P\), and is
+contained in \(A\). Put \(e=h_A-h\). Its support increment is
+\begin{equation}\label{eq:increment}
+ h_C(v)-h(v)=\tfrac12\bigl(e(v)-e(-v)\bigr),
+ \qquad e\ge 0.
+\end{equation}
+If \(P\) is \(G\)-invariant, so is \(C\). If \(P\) contains
+\((1-R)B\), then \(A\subset\dual{(1-R)B}=RB\), since the
+maximum distance from \(a\) to \((1-R)B\) is \(|a|+1-R\).
+
+\section{Estimates at a normal with strict curvature bounds}
+
+Assume there is a positive-measure set where \(0\prec Q_h\prec I\).
+Choose \(u\) in this set so that at every point of \(Gu\cup(-Gu)\)
+the gradient is differentiable and the curvature matrix is its
+Lebesgue value in a smooth local frame. These conditions hold
+on a full-measure set after taking the finitely many orthogonal
+images of the exceptional set. We may choose \(Gu\cap(-Gu)\) empty.
+Indeed, the excluded directions lie in the union of the proper
+subspheres given by \(gu=-u\) for \(g\in G\).
+
+At \(x=X(u)\), \(u\) is the unique outer normal. If there were a
+second normal, \(X\) would be constant on the short spherical segment
+joining them, contradicting the positive definiteness of \(DX(u)\).
+The analogous assertion holds for \(y=X(-u)=x-u\) at \(-u\).
+In particular \(y+B\) meets \(K\) on its bounding sphere only at
+\(x\). Indeed, if \(p\in K\) satisfies \(|p-y|=1\), then \(y-p\)
+is a unit normal of \(K\) at \(y\), by the diameter bound.
+
+Enlarge the prescribed set of retained points by all its \(G\)-images.
+For a fixed minimum enclosing ball, include contacts \(p_1,\ldots,p_m\)
+and their \(G\)-images, with \(|p_i|=R\) and
+\(\sum_i\lambda_i p_i=0\) for some \(\lambda_i\ge0\) with
+\(\sum_i\lambda_i=1\). Indeed, the origin is in the convex hull
+of the circumcontacts. Otherwise a strictly separating direction gives
+a small shift of the center that reduces the distances near all
+contacts, while compactness gives a strict radius margin away
+from them. Carath\'eodory's theorem then gives the finite set.
+The uniqueness of the normals
+at \(X(u)\) and \(X(-u)\) allows the omission of at most finitely
+many directions to avoid these points. Select the sign of \(u\) so
+that
+\begin{equation}\label{eq:sign}
+ \det Q_h(u)\ge \det Q_h(-u).
+\end{equation}
+For the fixed-ball problem we can also arrange \(h(u)>1-R\).
+Indeed, if one direction of the pair has support \(1-R\), the
+other has support \(R\). At almost every point of these level
+sets the Hessian of \(h\) is zero. The gradient vanishes there,
+and its differential vanishes at density points where it exists.
+Thus the direction of support \(R\) has curvature \(RI\) and
+satisfies \eqref{eq:sign}.
+
+Choose the origin at an interior \(G\)-fixed point, or at the
+prescribed circumcenter. For small \(\epsilon>0\) set
+\[
+ P_\epsilon=K\cap\bigcap_{v\in Gu}
+       \{p:p\cdot v\le h(u)-\epsilon\},
+ \qquad A_\epsilon=\dual{P_\epsilon},\qquad
+ C_\epsilon=\tfrac12\bigl(A_\epsilon+\dual{A_\epsilon}\bigr).
+\]
+Every retained point has a strictly positive gap to each cutting
+plane before it is shifted inwards. The minimum of these finitely
+many gaps controls the choice of \(\epsilon\). For the fixed-ball
+case, take also \(\epsilon<h(u)-(1-R)\). Then \(P_\epsilon\)
+contains \((1-R)B\), and \(C_\epsilon\subset RB\).
+
+Put \(K_t=(1-t)K+tC_\epsilon\) for \(0\le t\le 1\).
+It is \(G\)-invariant, has width one, and contains \(P_\epsilon\).
+In the fixed-ball case it lies in \(RB\). For any putative
+enclosing center \(a\), the contacts retained in \(K_t\) give
+\[
+ \max_{p\in K_t}|p-a|^2
+ \ \ge\ \sum_i\lambda_i|p_i-a|^2
+ \ =\ R^2+|a|^2 .
+\]
+Thus \(RB\) remains the minimum enclosing ball for the whole
+segment, with center zero.
+
+Let \(e_\epsilon=h_{A_\epsilon}-h\) and
+\(\psi_\epsilon=h_{C_\epsilon}-h\). We use the following estimates,
+with constants independent of small \(\epsilon\):
+\begin{align}
+ 0\le e_\epsilon &\le C_0\epsilon, \label{eq:sup}\\
+ \{v:e_\epsilon(-v)>0\}&\subset
+       \bigcup_{z\in Gu} B_{\sphere}(z,C_1\sqrt\epsilon), \label{eq:loc}\\
+ e_\epsilon(-v)&\ge c_0\epsilon
+       \quad\text{on }B_{\sphere}(u,c_1\sqrt\epsilon).\label{eq:lower}
+\end{align}
+Here \(B_{\sphere}\) denotes a spherical ball. To prove
+\eqref{eq:sup}, put \(\alpha=1-\epsilon/h(u)\). The set
+\(P_\epsilon\) contains \(\alpha K\), so the dual constraint from
+\(\alpha X(-v)\) gives
+\[
+ h_{A_\epsilon}(v)\le 1+\alpha X(-v)\cdot v
+       =h(v)+(1-\alpha)h(-v).
+\]
+For \eqref{eq:loc}, \(e_\epsilon(-v)>0\) forces \(X(v)\notin
+P_\epsilon\), because the ball centered at an uncut \(X(v)\)
+would give the original bound \(h(-v)\). For any \(z\in Gu\)
+at which the cut removes \(X(v)\), the ball centered at
+\(X(-z)\) gives
+\[
+ |X(v)-X(z)|^2\le 2\bigl(h(z)-X(v)\cdot z\bigr)<2\epsilon.
+\]
+The point \(z\) is the only preimage of \(X(z)\) under the
+continuous map \(X\). Compactness therefore forces \(v\) into
+any chosen neighborhood of \(z\) for sufficiently small
+\(\epsilon\). Write \(v=\exp_z w\) in normal coordinates. The
+differentiability of \(X\) gives
+\[
+ X(\exp_z w)-X(z)=Q_h(z)w+o(|w|).
+\]
+For sufficiently small \(w\), the norm on the left is at least
+\(\lambda_{\min}(Q_h(z))|w|/2\). Since \(|w|\) is the spherical
+distance from \(v\) to \(z\), this proves \eqref{eq:loc} upon
+taking a common constant for the finite set of centers \(z\).
+
+To prove \eqref{eq:lower}, fix \(\mu\) with
+\(\lambda_{\max}(Q_h(u))<\mu<1\). For tangent \(w_0\) near zero,
+differentiability of the gradient gives
+\[
+ h(\exp_u w_0)-x\cdot\exp_u w_0
+     =\tfrac12\langle Q_h(u)w_0,w_0\rangle+o(|w_0|^2).
+\]
+Since \(1-u\cdot\exp_u w_0=|w_0|^2/2+O(|w_0|^4)\), we obtain
+\[
+ h(w)\le x\cdot w+\mu(1-u\cdot w)
+ \qquad(w\text{ near }u).
+\]
+Thus for \(p\in K\) near \(x\), use
+\(w=(p-x+\mu u)/|p-x+\mu u|\) to get \(|p-x+\mu u|\le\mu\).
+Writing \(s_p=(x-p)\cdot u\), this implies
+\[
+ 1-|p-y|^2=2s_p-|p-x|^2\ge 2(1-\mu)s_p.
+\]
+For \(p\in P_\epsilon\) near \(x\) we have \(s_p\ge\epsilon\).
+Away from \(x\) the left side has a fixed strictly positive
+lower bound on \(K\), by the stated uniqueness on the unit
+sphere centered at \(y\). Moving \(y\) by \(c\epsilon\) increases
+squared distances by at most \(2c\epsilon+c^2\epsilon^2\).
+Thus \(y-c\epsilon u\in A_\epsilon\) for some fixed \(c>0\)
+and all small \(\epsilon\). Since \(h(v)\ge x\cdot v\),
+\[
+ e_\epsilon(-v)\ge
+       (1+c\epsilon)\,u\cdot v-1.
+\]
+This yields \eqref{eq:lower}.
+
+\section{Volume decrease}
+
+Put \(d=n-1\), \(h_t=h+t\psi_\epsilon\) and \(V(t)=\Vol(K_t)\)
+for the Minkowski segment defined above. We integrate over
+\(\sphere\) with ordinary spherical area. The caps with
+distinct centers in \(Gu\cup(-Gu)\) are disjoint for small
+\(\epsilon\), even after doubling their radii. Therefore
+\eqref{eq:increment} and \eqref{eq:lower} give
+\(|\psi_\epsilon|\ge c\epsilon\) on the smaller cap at \(u\).
+All of its support is in caps of radii \(C_1\sqrt\epsilon\).
+Thus
+\begin{equation}\label{eq:energies}
+ \|\psi_\epsilon\|_2^2=O(\epsilon^{2+d/2}),\qquad
+ \int_{B_{\sphere}(u,2C_1\sqrt\epsilon)}
+             |\nabla\psi_\epsilon|^2\,d\sigma
+       \ge c_2\epsilon^{1+d/2}.
+\end{equation}
+The lower bound is the Dirichlet Poincar\'e inequality on the
+larger cap, where the perturbation has zero boundary values.
+The estimate \(\|\nabla\psi_\epsilon\|_\infty=O(\sqrt\epsilon)\)
+follows from \(\|\psi_\epsilon\|_\infty=O(\epsilon)\) and the
+uniform Hessian bound from \(0\preceq Q_h,Q_{h_{C_\epsilon}}\preceq I\),
+by applying the one-dimensional Taylor bound along geodesics of
+length \(\sqrt\epsilon\).
+
+The first variation and \eqref{eq:increment} give
+\[
+ V'(0)=\frac12\int_\sphere e_\epsilon(-v)
+       \bigl(\det Q_h(-v)-\det Q_h(v)\bigr)\,d\sigma(v).
+\]
+By \eqref{eq:sign}, \eqref{eq:sup}, \eqref{eq:loc} and the
+Lebesgue-point property at the finitely many orbit directions,
+\begin{equation}\label{eq:first}
+ V'(0)\le r(\epsilon)\,\epsilon^{1+d/2},
+ \qquad r(\epsilon)\ge 0,\quad r(\epsilon)\longrightarrow 0.
+\end{equation}
+More explicitly, the integral of the positive part of the
+determinant difference on those caps is \(o(\epsilon^{d/2})\).
+The second variation is
+\begin{equation}\label{eq:second}
+ V''(t)=\int_\sphere
+ \left(
+   \psi_\epsilon^2 \tr\cof Q_{h_t}
+   -\bigl\langle\cof Q_{h_t}\nabla\psi_\epsilon,
+                         \nabla\psi_\epsilon\bigr\rangle
+ \right)\,d\sigma.
+\end{equation}
+
+\subsection*{The approximation argument}
+Fix \(\epsilon\). For a smooth segment with positive radii,
+write \(M=\cof Q_{h_t}\). This tensor is divergence-free. The
+tensor \(Q_{h_t}=\nabla^2 h_t+h_t I\) is Codazzi on the unit
+sphere. In the cofactor formula with alternating indices the
+divergence cancels, since a derivative on a factor \(Q_{ij}\)
+is symmetric in the derivative index and the first index \(i\).
+For \(d=1\) the cofactor is \(1\). Differentiating the volume
+formula \(V(t)=n^{-1}\int h_t\det Q_{h_t}\,d\sigma\) and
+integrating by parts gives
+\[
+ \int h_t\,(M:Q_{\psi_\epsilon})\,d\sigma
+   =\int\psi_\epsilon\,(M:Q_{h_t})\,d\sigma
+   =d\int\psi_\epsilon\det Q_{h_t}\,d\sigma .
+\]
+This yields \(V'(t)=\int\psi_\epsilon\det Q_{h_t}\,d\sigma\).
+Differentiate once more and integrate the Hessian term by parts
+to obtain \eqref{eq:second}.
+
+For general endpoints, let \(S_j\) be rotation averaging with
+a smooth, nonnegative approximate identity on \(SO(n)\).
+For \(f=h,h_{C_\epsilon}\), use the smooth endpoints
+\((1-\delta_j)S_j f+\delta_j/2\), where \(\delta_j\downarrow0\).
+Both are width-one supports with curvature matrices between
+\(\delta_j I/2\) and \((1-\delta_j/2)I\). They converge to the
+original endpoints in \(C^1\) and \(W^{2,p}\) for every finite
+\(p\). This follows from continuity of rotations in those norms.
+Denote the approximating segment by \(h_{j,t}\) and its support
+increment by \(\psi_j=h_{j,1}-h_{j,0}\). Then
+\[
+ \sup_{0\le t\le 1}\|Q_{h_{j,t}}-Q_{h_t}\|_{L^p}
+ \ \le\ \max_{s=0,1}\|Q_{h_{j,s}}-Q_{h_s}\|_{L^p}
+ \ \longrightarrow\ 0,\qquad \psi_j\longrightarrow\psi_\epsilon
+ \text{ in } C^1.
+\]
+On the bounded matrix box, determinants and cofactors are
+Lipschitz. The integrals for the smooth first and second
+derivatives therefore converge uniformly in \(t\), using \(p=1\)
+and the \(C^1\) convergence of the increments. The volumes
+converge by Hausdorff continuity \cite{schneider}. Integrating the
+two smooth derivative identities from 0 to \(t\) and passing to
+the limit proves both identities for \(V\), including at the
+endpoints with one-sided derivatives.
+
+\subsection*{The sign of the variation}
+On the larger cap at \(u\) in \eqref{eq:energies}, there is
+\(\eta>0\) for which \(Q_h\succeq\eta I\) except on a set of
+measure \(o(\epsilon^{d/2})\). The integral of
+\(|\nabla\psi_\epsilon|^2\) on this exceptional set is
+\(o(\epsilon^{1+d/2})\), by the uniform gradient estimate.
+For \(0\le t\le 1/2\), the cofactor on the complementary part
+has all eigenvalues at least \((\eta/2)^{d-1}\), since
+\(Q_{h_t}\succeq(1-t)Q_h\). Everywhere the cofactor is
+positive semidefinite and has trace at most \(d\). The
+two estimates in \eqref{eq:energies} therefore imply
+\[
+ V''(t)\le -c_3\epsilon^{1+d/2}\qquad(0\le t\le 1/2)
+\]
+for all sufficiently small \(\epsilon\), with \(c_3>0\).
+Integrating in \(t\) and using \eqref{eq:first} gives
+\[
+ V(1/2)-V(0)
+ \ \le\ \left(\tfrac12 r(\epsilon)-\tfrac18 c_3\right)
+            \epsilon^{1+d/2}
+ \ <\ 0
+\]
+for all sufficiently small \(\epsilon\).
+The Hausdorff distance tends to zero by \eqref{eq:sup} and
+\eqref{eq:increment}. This contradicts local minimality and
+proves Theorem~\ref{thm:saturation}.
+
+To prove Corollary~\ref{cor:contact}, the contact directions
+are exactly \(\{h=R\}\). At almost every point of this level
+set, \(Q_h=RI\), which would violate \eqref{eq:saturation}
+on any subset of positive measure. At a contact point in a
+\(C^2\) neighborhood we have \(Q_h\preceq RI\), since \(h\)
+has a maximum there. Continuity extends \eqref{eq:saturation}
+to that point, so \(Q_h\) is singular and the antipodal
+matrix \(I-Q_h\) is positive definite.
+
+\begin{thebibliography}{9}
+
+\bibitem{ballbodies}
+S. Artstein-Avidan and D. I. Florentin,
+\emph{An in-depth study of ball-bodies}.
+\href{https://arxiv.org/abs/2505.09200}{arXiv:2505.09200}.
+
+\bibitem{dz}
+B. Duan and D. Zhang,
+\emph{On the \(n\)-dimensional Blaschke--Lebesgue problem}.
+\href{https://arxiv.org/abs/2610.38257v1}{arXiv:2610.38257v1},
+2026.
+
+\bibitem{schneider}
+R. Schneider,
+\emph{Convex Bodies: The Brunn--Minkowski Theory},
+second expanded edition, Cambridge University Press, 2014.
+
+\end{thebibliography}
+\end{document}
