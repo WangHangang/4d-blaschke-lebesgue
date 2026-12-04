@@ -1,8 +1,7 @@
-# The Four-Dimensional Blaschke–Lebesgue Problem
+# Four-Dimensional Blaschke–Lebesgue Problem — Computational Supplements
 
 How small can the volume of a convex body of constant width be in $\mathbb R^4$?
-This repository contains code and computational certificates
-by Hangang Wang. Volumes in the papers and notes are normalized to width one.
+This repository provides code, data, and computational certificates for two preprints by Hangang Wang. The preprints normalize volumes to width one.
 
 ## Papers and computational supplements
 
