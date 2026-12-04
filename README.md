@@ -5,10 +5,10 @@ This repository provides code, data, and computational certificates for two prep
 
 ## Papers and computational supplements
 
-| Preprint | Supplement |
-|---|---|
-| [Volume Computation and Comparison for Four-Dimensional Bodies of Constant Width, v2](https://hexagonmath.org/2610.00561v2) | [Code and data](manuscript1/) for comparing explicit bodies. See the [certificate map](manuscript1/CERTIFICATES.md) for the scope of each check. |
-| [Symmetric Volume Descent from U4 and a Four-Dimensional Lower Bound, v2](https://hexagonmath.org/2610.00650v2) | [Exact-arithmetic scripts](manuscript2/lower_bound_checks/) for the numerical constants in Section 5. The preprint gives the analytic arguments. |
+| Preprint | Supplement | Fixed version |
+|---|---|---|
+| [Volume Computation and Comparison for Four-Dimensional Bodies of Constant Width, v2](https://hexagonmath.org/2610.00561v2) | [Code and data](manuscript1/) for comparing explicit bodies. See the [certificate map](manuscript1/CERTIFICATES.md) for the scope of each check. | [`02dbab2`](https://github.com/WangHangang/4d-blaschke-lebesgue/tree/02dbab220d59791e72e11795939a14954ea6002a/manuscript1) |
+| [Symmetric Volume Descent from U4 and a Four-Dimensional Lower Bound, v2](https://hexagonmath.org/2610.00650v2) | [Exact-arithmetic scripts](manuscript2/lower_bound_checks/) for the numerical constants in Section 5. The preprint gives the analytic arguments. | [`8db06f5`](https://github.com/WangHangang/4d-blaschke-lebesgue/tree/8db06f5bd825cbb705b819fc12bf99302e0c4a49/manuscript2/lower_bound_checks) |
 
 ## Reproduce the checks
 
