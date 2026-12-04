@@ -10,22 +10,16 @@ This repository provides code, data, and computational certificates for two prep
 | [Volume Computation and Comparison for Four-Dimensional Bodies of Constant Width, v2](https://hexagonmath.org/2610.00561v2) | [Code and data](manuscript1/) for comparing explicit bodies. See the [certificate map](manuscript1/CERTIFICATES.md) for the scope of each check. |
 | [Symmetric Volume Descent from U4 and a Four-Dimensional Lower Bound, v2](https://hexagonmath.org/2610.00650v2) | [Exact-arithmetic scripts](manuscript2/lower_bound_checks/) for the numerical constants in Section 5. The preprint gives the analytic arguments. |
 
-## Quick checks
+## Reproduce the checks
 
-From the repository root, run the following with Python 3.
+Run these commands with Python 3 from the repository root.
 
-```text
-python manuscript1/reproduce.py quick
-python manuscript2/lower_bound_checks/verify_analytic_lower_bounds.py
-```
+| Preprint | Command | What it checks |
+|---|---|---|
+| Volume computation and comparison | `python manuscript1/reproduce.py quick` | Checks packaged files and stored arithmetic. See the [certificate map](manuscript1/CERTIFICATES.md) for the claims and evidence. |
+| Symmetric descent and lower bound, v2 | `python manuscript2/lower_bound_checks/verify_analytic_lower_bounds.py` | Recomputes the three rational enclosures for Section 5 using the Python standard library. |
 
-The first checks saved files and arithmetic. The second recomputes the
-rational enclosures for the three constants in Section 5 of the descent
-preprint. The [reproduction guide](docs/manuscript_supplements.md) gives
-dependencies, commands, and the scope of the checks. The
-[production and replay audit](manuscript1/docs/U4_S_RETURN_AUDIT.md)
-documents the separate calculation that certifies $0.221836$ as the
-six-decimal rounded volume of $U_4^{(1)}$.
+The [reproduction guide](docs/manuscript_supplements.md) lists dependencies and commands for longer runs. The [production and replay audit](manuscript1/docs/U4_S_RETURN_AUDIT.md) documents the separate six-decimal certificate for $U_4^{(1)}$.
 
 ## Original volume certificates
 
@@ -49,6 +43,15 @@ on [Zenodo](https://doi.org/10.5281/zenodo.22245760). The
 [data README](raised_meissner/data/README.md) gives the version-specific
 DOI and file hashes. The supplement in [manuscript1](manuscript1/)
 includes its own compact inputs.
+
+## Reuse and licensing
+
+| Material | Where to check reuse terms |
+|---|---|
+| Repository software and associated documentation | See the [root MIT license](LICENSE) and any notices specific to the material. |
+| Supplement code, archived records, data, and third-party material | See [Manuscript 1 notices](manuscript1/LICENSE.md), [Manuscript 2 notices](manuscript2/LICENSE.md), and the original file or dataset notices. Contact the author where terms are unspecified. |
+| Preprints and separately hosted datasets | Check the terms on the corresponding publication or dataset record. |
+| Standalone research note | See [the note's source](research/bl4/curvature-saturation/curvature-saturation.tex) for attribution. Contact the author about reuse if terms are unspecified. |
 
 ## Citation
 
